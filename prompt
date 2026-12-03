@@ -1,2 +1,3 @@
-oc get securedcluster stackrox-secured-cluster-services \
--n stackrox -o yaml | sed '/^status:/,$d'
+oc patch securedcluster stackrox-secured-cluster-services \
+-n stackrox --type=json \
+-p='[{"op":"remove","path":"/spec/overlays/0"}]'
